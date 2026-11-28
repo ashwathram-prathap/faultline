@@ -121,4 +121,7 @@ controls during jobs and checks request generation before applying results.
 
 This is a single-user local service, not a hardened multi-tenant web server.
 Trusted CLI extensions execute arbitrary Python by design and can ignore budgets;
-HTTP never loads them. The CLI provides no sandbox for custom Python code.
+HTTP never loads them. Saved custom-controller cases also require the exact trusted
+factory implementation to be explicitly registered locally; the JSON records its
+identity/configuration, not its Python source. Built-in cases need only the matching
+Faultline package. The CLI provides no sandbox for custom Python code.

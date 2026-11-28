@@ -122,3 +122,15 @@ def test_busy_cancel_and_retention(monkeypatch):
                 break
             time.sleep(0.005)
     assert len(jobs.items) == 8
+
+
+def test_loopback_startup_never_waits_for_reverse_dns(monkeypatch):
+    import socket
+
+    def unavailable_dns(*args):
+        pytest.fail("loopback startup must not depend on reverse DNS")
+
+    monkeypatch.setattr(socket, "getfqdn", unavailable_dns)
+    with Server("localhost", 0) as server:
+        assert server.server_name == "127.0.0.1"
+        assert server.server_port > 0

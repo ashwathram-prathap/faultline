@@ -6,13 +6,13 @@ publication. The initial release gates passed locally before any public push.
 
 ## Behavior and source checks
 
-31 tests pass, including kinematics, wheel acceleration/braking, continuous
+32 tests pass, including kinematics, wheel acceleration/braking, continuous
 collision sweep, sensor measurement/delivery timing, dropout/bias, late-packet
 ordering, observation-only controller boundaries, nominal completion, seeded
 replay, full case serialization, fixed-controller reduction, outcome-category
 preservation, evaluation/wall budgets, cancellation, environment references,
 custom controller contract, CLI exit codes, packaged resources, API validation,
-origin/path restrictions and actual HTTP comparisons.
+origin/path restrictions, DNS-independent loopback startup and actual HTTP comparisons.
 
 ```sh
 work/dev/bin/ruff check src tests examples demo scripts bench
@@ -24,7 +24,7 @@ node --check src/faultline/assets/app.js
 
 Ruff passed; strict mypy passed for all 15 runtime modules. Node was used only
 for an optional JavaScript syntax check; it is not required to install/run/build.
-From the repository's parent directory, this also passed all 31 tests:
+At milestone 4, the then-current 31-test suite also passed from the parent directory:
 
 ```sh
 faultline/work/dev/bin/python -m pytest faultline/tests -q
@@ -92,3 +92,19 @@ network interface (loopback remains necessary for HTTP/browser testing).
 CI repeats the relevant source/wheel gates on Linux/macOS with Python 3.11/3.14
 and the Chrome workflow on Linux. See the final publication record for the actual
 GitHub run and exact commit; workflow configuration alone is not proof it passed.
+
+## CI-discovered startup fix
+
+The first public CI run passed all source tests and demos on Linux/macOS and
+passed Chrome, but the macOS wheel verifier timed out awaiting server startup.
+The stdlib HTTPServer performs a reverse-DNS lookup in server_bind; loopback
+startup now uses the numeric address directly. A regression test makes any call
+to getfqdn fail, proving the service no longer depends on that lookup. The local
+32-test suite, rebuilt wheel, clean demo (0.98 s), HTTP comparison and real browser
+workflow all passed again. The IPv6 startup URL was also corrected and its actual
+health endpoint checked. These changes do not affect controllers or the measured
+simulation; benchmark provenance remains the original frozen source commit.
+
+First run (including the visible failure):
+https://github.com/ashwathram-prathap/faultline/actions/runs/46111373313
+The follow-up run must pass before release completion is recorded.

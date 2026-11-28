@@ -111,3 +111,21 @@ No stubs. Known limits: range bias failure, simple local planner/geometry, no
 hardware validation, bounded non-global reduction. Remaining release work:
 create the authorized public repo, push without force, follow and fix actual CI,
 verify exact final HEAD is green and leave the working tree clean.
+
+## Publication and CI follow-up (2026-11-28)
+
+Public repository created and main pushed without force:
+https://github.com/ashwathram-prathap/faultline
+
+Initial CI run 46111373313 passed Linux 3.11/3.14 and Chrome. Both macOS source
+suites (31 tests), lint/types and demos passed, but wheel verification hit its
+10 s server-startup deadline. Inspection found stdlib HTTPServer.server_bind's
+reverse-DNS call; the loopback-only service now binds with its numeric name and
+never calls getfqdn. A regression test deliberately rejects any such lookup.
+Also corrected bracketed IPv6 startup URLs; actual IPv6 health check passed.
+
+Local rerun: 32 tests, Ruff, strict mypy; rebuilt exact wheel in fresh external
+venv, installed demo (0.98 s), HTTP assets/comparison and real Chrome workflow all
+passed. Clean-install JSON now records the new exact wheel hash. Added 10-minute
+CI job limits. Controller/simulator behavior and held-out measurements unchanged.
+Final green CI still pending; no claim of complete release yet.

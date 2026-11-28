@@ -10,6 +10,7 @@ import uuid
 from dataclasses import replace
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
+from socketserver import TCPServer
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -171,7 +172,14 @@ class Server(ThreadingHTTPServer):
         if host == "::1":
             self.address_family = socket.AF_INET6
         self.jobs = Jobs()
-        super().__init__((host, port), Handler)
+        super().__init__(("127.0.0.1" if host == "localhost" else host, port), Handler)
+
+    def server_bind(self) -> None:
+        # HTTPServer.server_bind calls getfqdn, which can block on unavailable DNS.
+        # This loopback-only service already knows its numeric address.
+        TCPServer.server_bind(self)
+        self.server_name = str(self.server_address[0])
+        self.server_port = int(self.server_address[1])
 
     def server_close(self) -> None:
         self.jobs.stop.set()
@@ -273,8 +281,9 @@ class Handler(BaseHTTPRequestHandler):
 
 def serve(host: str = "127.0.0.1", port: int = 8741) -> None:
     with Server(host, port) as server:
+        display_host = f"[{host}]" if ":" in host else host
         print(
-            f"Faultline {__version__}: http://{host}:{server.server_port} (Ctrl-C to stop)",
+            f"Faultline {__version__}: http://{display_host}:{server.server_port} (Ctrl-C to stop)",
             flush=True,
         )
         try:
