@@ -2,7 +2,7 @@
 
 Implementation underway. See the dated milestone entries for executed checks.
 
-Milestones: 1 passed; 2 passed; 3 passed; 4 pending; 5 pending.
+Milestones: 1 passed; 2 passed; 3 passed; 4 passed; 5 pending.
 
 ## Milestone 1 — passed
 
@@ -60,3 +60,27 @@ Commands: `work/dev/bin/python -m pytest -q`, `work/dev/bin/ruff check src tests
 Remaining: complete public documentation/CI, non-editable wheel verification,
 held-out measurements, publication and green exact-HEAD CI. No product stubs.
 Publication is now this agent's responsibility under the user's resumed instructions.
+
+## Milestone 4 — passed (2026-11-28)
+
+Working: public docs/ownership/limitations, MIT license, pinned tooling, four-way
+Linux/macOS Python 3.11/3.14 CI configuration plus Chrome, full portable-case
+validation, wheel resource tests, frozen held-out benchmark protocol and runner.
+No held-out results have been sampled yet. Controllers are unchanged since M1.
+
+Checks: 31 tests passed both from repo and parent cwd; Ruff/format/strict mypy and
+JS syntax passed. A freshly built wheel installed with --no-index --no-deps into
+a new external temporary venv; installed CLI, nominal, recorded replay, full demo,
+HTTP assets/API comparison and actual Chrome interaction all passed outside the
+checkout. Evidence: docs/clean-install.json and docs/VERIFICATION.md. The demo
+ran in approximately one second. No runtime dependencies or network assets.
+
+Commands: `work/dev/bin/python -m build --wheel --no-isolation`,
+`work/dev/bin/python scripts/verify_wheel.py dist/faultline_rover-0.1.0-py3-none-any.whl --report docs/clean-install.json --browser`,
+`work/dev/bin/python -m pytest -q`, `work/dev/bin/ruff check src tests examples demo scripts bench`,
+`work/dev/bin/ruff format --check src tests examples demo scripts bench`,
+`work/dev/bin/mypy src/faultline`. Parent cwd: `faultline/work/dev/bin/python -m pytest faultline/tests -q`.
+
+Remaining: execute frozen held-out protocol, document actual results and source
+provenance, commit artifacts separately, inspect/publicly publish and verify
+exact-HEAD CI. No stubs; no claims yet that remote CI or benchmarks have passed.

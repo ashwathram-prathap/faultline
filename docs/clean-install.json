@@ -1,0 +1,17 @@
+{
+  "package_version": "0.1.0",
+  "wheel": "faultline_rover-0.1.0-py3-none-any.whl",
+  "wheel_sha256": "9c0092a6b5d2255ca26afcfb0566dfcb55500717d9a1ed95e4cbece12fa97c4b",
+  "fresh_venv": true,
+  "outside_checkout": true,
+  "installed_site_packages": true,
+  "install_flags": "--no-index --no-deps",
+  "pythonpath_removed": true,
+  "runtime_dependencies": [],
+  "nominal": "completed",
+  "replay_agreement": true,
+  "demo_wall_time_s": 0.9760225829668343,
+  "demo_passed": true,
+  "http_assets_and_comparison": "passed",
+  "browser_workflow": "passed"
+}

@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
-from faultline.models import Scenario, ValidationError
+from faultline.models import ControllerConfig, RobotConfig, Scenario, ValidationError, World
 from faultline.runner import RunResult
 
 SCHEMA_VERSION = 1
@@ -55,7 +55,22 @@ class Case:
             raise ValidationError("expected_digest must be a SHA256 hex string")
         if (outcome is None) != (digest is None):
             raise ValidationError("expected outcome and digest must both be set or both be null")
-        return cls(Scenario.from_dict(data["scenario"]), outcome, digest)
+        scenario_data = data["scenario"]
+        if not isinstance(scenario_data, dict) or set(scenario_data) != {
+            f.name for f in fields(Scenario)
+        }:
+            raise ValidationError("portable case must include every scenario configuration field")
+        for name, config_type in (
+            ("world", World),
+            ("robot", RobotConfig),
+            ("controller", ControllerConfig),
+        ):
+            config_data = scenario_data[name]
+            if not isinstance(config_data, dict) or set(config_data) != {
+                f.name for f in fields(config_type)
+            }:
+                raise ValidationError(f"portable case must include every {name} field")
+        return cls(Scenario.from_dict(scenario_data), outcome, digest)
 
     def agrees(self, result: RunResult) -> bool:
         return self.expected_outcome == result.outcome and self.expected_digest == result.digest

@@ -123,3 +123,23 @@ def test_cli_failure_and_invalid_input_exit_codes(tmp_path):
     )
     assert process.returncode == 2
     assert "count" in process.stderr
+
+
+def test_portable_case_cannot_depend_on_server_defaults():
+    data = demo_case().to_dict()
+    del data["scenario"]["robot"]["deceleration"]
+    with pytest.raises(ValidationError, match="every robot field"):
+        Case.from_dict(data)
+    data = demo_case().to_dict()
+    del data["scenario"]["simulator_version"]
+    with pytest.raises(ValidationError, match="every scenario"):
+        Case.from_dict(data)
+
+
+def test_reduction_wall_budget_interrupts_without_claiming_verification(monkeypatch):
+    import faultline.reducer as reducer
+
+    tick = iter(i * 0.03 for i in range(100))
+    monkeypatch.setattr(reducer.time, "monotonic", lambda: next(tick))
+    with pytest.raises(ValidationError, match="budget too small"):
+        reduce(demo_case().scenario, max_seconds=0.05)
