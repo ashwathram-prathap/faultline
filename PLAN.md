@@ -1,6 +1,6 @@
 # Faultline implementation plan
 
-Status: milestone 1 passed; milestones 2–5 pending. The initial plan was written before code.
+Status: milestones 1–2 passed; milestones 3–5 pending. The initial plan was written before code.
 
 Faultline is a fully local regression laboratory for a simplified warehouse rover.
 The deliverable is a working Python package, offline UI, repeatable demo, measured

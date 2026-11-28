@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "scenario": {
+    "seed": 7,
+    "world": {
+      "width": 12.0,
+      "height": 8.0,
+      "start": [
+        1.2,
+        4.0,
+        0.0
+      ],
+      "goal": [
+        10.7,
+        4.0
+      ],
+      "obstacles": [
+        {
+          "x": 4.8,
+          "y": 3.25,
+          "width": 1.0,
+          "height": 1.5
+        },
+        {
+          "x": 2.0,
+          "y": 0.8,
+          "width": 3.0,
+          "height": 1.0
+        },
+        {
+          "x": 7.0,
+          "y": 6.1,
+          "width": 3.0,
+          "height": 1.0
+        }
+      ]
+    },
+    "robot": {
+      "radius": 0.24,
+      "wheelbase": 0.36,
+      "max_speed": 1.0,
+      "acceleration": 1.4,
+      "deceleration": 2.4,
+      "max_turn_rate": 2.0,
+      "dt": 0.05,
+      "sensor_period": 0.1,
+      "range_max": 6.0
+    },
+    "controller": {
+      "name": "baseline",
+      "cruise_speed": 0.85,
+      "freshness_limit": 0.25,
+      "clearance": 0.18
+    },
+    "faults": [
+      {
+        "kind": "bias",
+        "target": "odometry",
+        "onset": 0.1,
+        "duration": 0.2,
+        "magnitude": 0.05
+      },
+      {
+        "kind": "delay",
+        "target": "range",
+        "onset": 1.5,
+        "duration": 4,
+        "magnitude": 1.5
+      },
+      {
+        "kind": "dropout",
+        "target": "odometry",
+        "onset": 15,
+        "duration": 1,
+        "magnitude": 0.0
+      }
+    ],
+    "max_time": 40.0,
+    "simulator_version": "1.0"
+  },
+  "expected_outcome": "collision",
+  "expected_digest": "e9a664fcedd155d758d57c5690f163a5cab7c8ffa452ad1d8251992373aaf203"
+}
