@@ -2,7 +2,7 @@
 
 Implementation underway. See the dated milestone entries for executed checks.
 
-Milestones: 1 passed; 2 passed; 3 passed; 4 passed; 5 passed; publication/CI pending.
+Milestones: 1 passed; 2 passed; 3 passed; 4 passed; 5 passed; published publicly; source CI passed.
 
 ## Milestone 1 — passed
 
@@ -129,3 +129,23 @@ venv, installed demo (0.98 s), HTTP assets/comparison and real Chrome workflow a
 passed. Clean-install JSON now records the new exact wheel hash. Added 10-minute
 CI job limits. Controller/simulator behavior and held-out measurements unchanged.
 Final green CI still pending; no claim of complete release yet.
+
+## Release source verified — complete (2026-11-28)
+
+Public main source df6d1b991770aa9069f5c6d889b7af66b6c06cad passed all five
+GitHub CI jobs in run 46111638625: Linux/macOS × Python 3.11/3.14, plus Chrome.
+Each platform passed 32 tests, lint/format/types, demo, wheel build and clean
+installed CLI/API. The initial macOS startup issue is fixed and its failure
+remains visible in CI history. No executable changes follow that verified source;
+this commit records completion. Final documentation HEAD is checked in CI before
+delivery. Local task-owned server stopped so the user's launch port is free.
+
+Everything requested is implemented; no stubs. Remaining limitations are product
+scope, recorded in README/BENCHMARKS/docs: simplified simulation, fresh bias,
+local planner limits and bounded non-global reduction. No publishing work remains
+for a supervisor. Repository: https://github.com/ashwathram-prathap/faultline
+
+Run: `python3 -m venv .venv && .venv/bin/python -m pip install .`, then
+`.venv/bin/faultline serve` (http://127.0.0.1:8741). Headless demo:
+`.venv/bin/faultline demo --out work/demo`. Full exact checks: AGENTS.md and
+CONTRIBUTING.md. Held-out command/provenance: BENCHMARKS.md.

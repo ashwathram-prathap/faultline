@@ -107,4 +107,5 @@ simulation; benchmark provenance remains the original frozen source commit.
 
 First run (including the visible failure):
 https://github.com/ashwathram-prathap/faultline/actions/runs/46111373313
-The follow-up run must pass before release completion is recorded.
+Follow-up run [46111638625](https://github.com/ashwathram-prathap/faultline/actions/runs/46111638625)
+passed all five jobs on df6d1b9. See [RELEASE.md](RELEASE.md) for the release record.
