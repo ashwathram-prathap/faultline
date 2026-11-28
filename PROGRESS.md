@@ -2,7 +2,7 @@
 
 Implementation underway. See the dated milestone entries for executed checks.
 
-Milestones: 1 passed; 2 passed; 3 passed; 4 passed; 5 pending.
+Milestones: 1 passed; 2 passed; 3 passed; 4 passed; 5 passed; publication/CI pending.
 
 ## Milestone 1 — passed
 
@@ -84,3 +84,30 @@ Commands: `work/dev/bin/python -m build --wheel --no-isolation`,
 Remaining: execute frozen held-out protocol, document actual results and source
 provenance, commit artifacts separately, inspect/publicly publish and verify
 exact-HEAD CI. No stubs; no claims yet that remote CI or benchmarks have passed.
+
+## Milestone 5 — measured and passed (2026-11-28)
+
+Executed frozen held-out protocol on clean source 8c865d365b040a71aae0f974a2bd6c47ecbee638:
+20 held-out seeds, 120 cases, 240 faulty runs, 240 references, 240 independent
+replays. Nominal completion 240/240; replay agreement 240/240. Range delay:
+baseline completed 13/20, collided 7/20; robust completed 20/20, collided 0/20.
+Range dropout: baseline completed 9/20, collided 11/20; robust completed 20/20,
+collided 0/20. Range bias: both completed 4/20 and collided 16/20. Both completed
+all 60 odometry cases. No held-out timeouts; all outcomes remain visible.
+
+Machine: Apple M5, 24 GiB RAM, macOS 27.2 arm64, Python 3.14.6. Throughput 24.53
+runs/s over 720 timed simulations. Six reductions retained their single event,
+shortened total windows 22.211→11.105 s in 54 evaluations, no exhausted budgets.
+Six saved reduced cases were independently replayed after artifact generation.
+Full machine/time/seed/config/source provenance and raw JSON/CSV retained under
+bench/results; BENCHMARKS.md uses only these actual runs. Controllers were not
+changed after observing results.
+
+Command: `PATH="$PWD/work/dev/bin:$PATH" python bench/run.py --out bench/results`.
+Checks: artifact schema/count/aggregate integrity, all replay agreements, reduced
+case replay/category preservation; prior source/wheel/browser gates remain valid.
+
+No stubs. Known limits: range bias failure, simple local planner/geometry, no
+hardware validation, bounded non-global reduction. Remaining release work:
+create the authorized public repo, push without force, follow and fix actual CI,
+verify exact final HEAD is green and leave the working tree clean.
