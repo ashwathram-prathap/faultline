@@ -3,6 +3,7 @@ import json
 import runpy
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -90,7 +91,7 @@ def test_timeout_cannot_be_replaced_by_collision():
 
 
 def test_custom_controller_contract():
-    runpy.run_path("examples/cautious_controller.py")
+    runpy.run_path(str(Path(__file__).resolve().parents[1] / "examples/cautious_controller.py"))
     result = run(Scenario(controller=ControllerConfig(name="cautious")))
     assert result.outcome == "completed"
     assert max(row["command"]["speed"] for row in result.trace) <= 0.45

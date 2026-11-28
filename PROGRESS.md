@@ -1,8 +1,8 @@
 # Progress
 
-Planning complete. No implementation or verification claims yet.
+Implementation underway. See the dated milestone entries for executed checks.
 
-Milestones: 1 pending; 2 pending; 3 pending; 4 pending; 5 pending.
+Milestones: 1 passed; 2 passed; 3 passed; 4 pending; 5 pending.
 
 ## Milestone 1 — passed
 
@@ -38,3 +38,25 @@ Commands: `work/dev/bin/python -m pip install --no-build-isolation -e .`,
 
 Remaining: HTTP/UI and browser checks, wheel verification, full documentation,
 held-out benchmarks. No HTTP server is exposed until milestone 3.
+
+## Milestone 3 — passed (2026-11-28)
+
+Working: loopback-only HTTP API, one bounded worker, 8 retained jobs, progress,
+busy/cancel/error states, same-origin protection, built-in-controller allowlist,
+static asset allowlist, offline canvas UI, replay/scrub, campaign loading,
+reduction, paired comparisons, scenario editing and case import/export.
+
+Checks: 28 tests passed; Ruff and strict mypy passed (15 modules). Real headless
+Chrome passed nominal/fault/reduce/compare/campaign, playback/scrub, export/import,
+invalid-input feedback, cancellation, mobile width and console/network checks.
+Screenshots in docs were visually inspected at desktop and 390 px mobile widths.
+A missing favicon and ambiguous ended-run readout were found and fixed.
+The custom-controller test now resolves its example independently of cwd.
+
+Commands: `work/dev/bin/python -m pytest -q`, `work/dev/bin/ruff check src tests examples demo scripts`,
+`work/dev/bin/mypy src/faultline`, `work/dev/bin/faultline serve`,
+`work/dev/bin/python scripts/browser_check.py`, `work/dev/bin/faultline demo --out work/demo`.
+
+Remaining: complete public documentation/CI, non-editable wheel verification,
+held-out measurements, publication and green exact-HEAD CI. No product stubs.
+Publication is now this agent's responsibility under the user's resumed instructions.

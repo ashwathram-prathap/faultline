@@ -53,12 +53,20 @@ def main(argv: list[str] | None = None) -> int:
     item.add_argument("--out")
     item = sub.add_parser("demo")
     item.add_argument("--out", default="work/demo")
+    item = sub.add_parser("serve")
+    item.add_argument("--host", default="127.0.0.1", choices=("127.0.0.1", "localhost", "::1"))
+    item.add_argument("--port", type=int, default=8741)
     args = parser.parse_args(argv)
     try:
         if args.controller_file:
             runpy.run_path(
                 str(Path(args.controller_file).resolve()), run_name="__faultline_extension__"
             )
+        if args.command == "serve":
+            from faultline.server import serve
+
+            serve(args.host, args.port)
+            return 0
         if args.command == "demo":
             report = execute(Path(args.out))
             print(f"Demo passed in {report['wall_time_s']:.2f}s. Artifacts: {args.out}")

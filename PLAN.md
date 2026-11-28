@@ -1,10 +1,10 @@
 # Faultline implementation plan
 
-Status: milestones 1–2 passed; milestones 3–5 pending. The initial plan was written before code.
+Status: milestones 1–3 passed; milestones 4–5 pending. The initial plan was written before code.
 
 Faultline is a fully local regression laboratory for a simplified warehouse rover.
 The deliverable is a working Python package, offline UI, repeatable demo, measured
-benchmarks and a reviewed commit history. Publishing belongs to the supervisor.
+benchmarks and a reviewed commit history. The user subsequently authorized this agent to publish and verify GitHub CI.
 
 ## Milestones and validation gates
 
@@ -81,5 +81,5 @@ Runtime uses Python 3.11+ standard library only. No cloud, ROS, hardware, traini
 Node build or network assets. Known demonstration seeds and development tests
 remain separate from held-out benchmark seeds. Benchmarks are run only after
 controller behavior is frozen. Improvement is measured in this model only;
-there is no claim of hardware fidelity or safety certification. Workspace-write
-and automatic approval review remain enabled. No agent delegation or publishing.
+there is no claim of hardware fidelity or safety certification. The resumed terminal uses launcher-configured permissions; no global settings changes.
+No agent delegation. Publish only the authorized Faultline repository.
